@@ -3,125 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Klinik Gigi Sela, buat janji lewat WhatsApp (website konsep)</title>
-<meta name="description" content="Website konsep untuk klinik gigi fiktif: layanan, biaya, dan janji temu lewat WhatsApp.">
+<title>Sela, klinik gigi yang bisa diajak chat (website konsep)</title>
+<meta name="description" content="Website konsep untuk klinik gigi fiktif: ceritakan keluhan, lihat biaya, dan buat janji lewat chat.">
 <link rel="preconnect" href="https://images.unsplash.com">
 <style>
-@font-face{font-family:Instr;src:url(fonts/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{--ink:#16233A;--soft:#55617A;--line:#D5DBE6;--blue:#1E459C;--mist:#EEF2F8}
+/* Plus Jakarta Sans: huruf yang dirancang untuk kota Jakarta */
+@font-face{font-family:Jkt;src:url(fonts/jakarta.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--ink:#0A1B3D;--sky:#C4DEFF;--pale:#EDF4FF;--lemon:#FFE14D;--soft:#4A5A7C}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{font:400 17px/1.6 Instr,system-ui,sans-serif;color:var(--ink);background:#fff}
-img{display:block;width:100%;height:auto;background:#DDE4EE;object-fit:cover}
-a{color:inherit;text-underline-offset:4px}button,input,select{font:inherit;color:inherit}
-button,a,label,select,summary{cursor:pointer}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.w{width:min(1200px,100% - 48px);margin-inline:auto}
-h1,h2{font-weight:600;letter-spacing:-.028em;line-height:1.1;text-wrap:balance}
-h1{font-size:clamp(38px,4.5vw,60px)}h2{font-size:clamp(30px,3.2vw,42px)}
-header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0}
-.logo{font-weight:700;font-size:20px;letter-spacing:-.02em;text-decoration:none;padding:10px 0}
-nav{display:flex;gap:6px}nav a{text-decoration:none;padding:10px 12px}nav a:hover{text-decoration:underline}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none}
-.btn:hover{background:#163577}.btn:active{background:#0F2656}
-/* Pembuka: teks di kolom kiri, foto sampai tepi kanan */
-.hero{display:grid;grid-template-columns:minmax(24px,1fr) minmax(0,560px) minmax(0,640px) minmax(0,1fr);align-items:stretch}
-.hero .l{grid-column:2;padding:64px 60px 72px 0;align-self:center}
-.hero img{grid-column:3/5;height:100%;max-height:700px;min-height:560px}
-.hero p{font-size:20px;color:var(--soft);margin:20px 0 34px;max-width:25em}
-.quick{border-top:1px solid var(--ink);padding-top:20px;display:grid;gap:14px}
-.quick label,.f label{font-weight:600;display:block;margin-bottom:6px}
-select,.in{width:100%;min-height:52px;padding:8px 14px;border:1px solid #77839A;border-radius:8px;background:#fff}
-/* Biaya */
-.cost{padding:120px 0}
-.ch{display:grid;grid-template-columns:5fr 6fr;gap:20px 80px;margin-bottom:44px}.ch p{color:var(--soft);align-self:end;max-width:33em}
-.row{display:grid;grid-template-columns:4fr 5fr 2fr auto;gap:6px 26px;align-items:center;border-top:1px solid var(--line);padding:19px 0}
-.row:last-child{border-bottom:1px solid var(--line)}
-.row b{font-size:21px;font-weight:600;letter-spacing:-.01em}.row span{color:var(--soft)}.row .rp{color:var(--ink);font-variant-numeric:tabular-nums}
-.pick{min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:8px;background:none;font-weight:600;font-size:16px}
-.pick:hover{background:var(--ink);color:#fff}.pick:active{background:#0A1220}
-/* Ruang tunggu */
-.wide{position:relative}.wide img{height:min(78vh,720px);object-position:50% 70%}
-.wide figcaption{font-size:15px;color:var(--soft);padding-top:12px}
-/* Kunjungan pertama */
-.first{display:grid;grid-template-columns:5fr 6fr;gap:90px;padding:120px 0;align-items:center}
-.first img{aspect-ratio:4/5}
-ol{padding:0;list-style:none;margin-top:30px}
-ol li{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:110px 1fr;gap:16px}
-ol time{font-weight:600}
-/* Tanya jawab */
-.ask{background:var(--mist);padding:110px 0}.ask .w{display:grid;grid-template-columns:5fr 6fr;gap:40px 80px}
-details{border-top:1px solid #C3CCDB}details:last-child{border-bottom:1px solid #C3CCDB}
-summary{font-weight:600;font-size:19px;padding:18px 34px 18px 0;list-style:none;position:relative}
-summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:4px;top:13px;font-size:26px;font-weight:400}
-details[open] summary::after{content:"\2212"}summary:hover{color:var(--blue)}details p{padding:0 40px 20px 0;color:#3E4A62}
-/* Janji */
-.book{display:grid;grid-template-columns:5fr 6fr;gap:40px 80px;padding:120px 0}
-.book>div p{color:var(--soft);margin-top:16px;max-width:26em}
-.f{display:grid;grid-template-columns:1fr 1fr;gap:18px}.f .full{grid-column:1/-1}
-.err{color:#A81C1C;font-size:15px;min-height:1.6em}
-fieldset{border:0;padding:0;min-width:0}legend{font-weight:600;padding:0;margin-bottom:8px}
-.t{display:flex;flex-wrap:wrap;gap:8px}
-.t label{position:relative;font-weight:400;margin:0;min-height:46px;min-width:82px;display:flex;align-items:center;justify-content:center;border:1px solid #77839A;border-radius:8px;padding:0 14px}
-.t input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
-.t label:hover{border-color:var(--ink);background:var(--mist)}.t label:has(:checked){background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
-.t label:has(:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
-.hint{font-size:15px;color:var(--soft)}
-footer{border-top:1px solid var(--line);padding:30px 0 44px;font-size:16px;color:var(--soft)}footer .w{display:flex;justify-content:space-between;gap:14px 40px;flex-wrap:wrap}
-@media (max-width:860px){
- .hero{display:block}.hero .l{width:calc(100% - 48px);margin:auto;padding:26px 0 40px}.hero img{min-height:0;height:auto;aspect-ratio:5/4}
- .ch,.first,.ask .w,.book{grid-template-columns:1fr;gap:26px}.cost,.first,.book{padding:78px 0}.ask{padding:78px 0}
- .row{grid-template-columns:1fr auto}.row span:not(.rp){grid-column:1/-1;grid-row:2}.row .rp{grid-row:3}.row .pick{grid-row:3;grid-column:2}
- .wide img{height:auto;aspect-ratio:4/3}.first img{aspect-ratio:5/4}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font:500 17px/1.55 Jkt,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+img{display:block;object-fit:cover}a{color:inherit;text-underline-offset:4px}
+button,input{font:inherit;color:inherit}button,a,summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3{font-weight:700;letter-spacing:-.05em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(40px,6vw,86px)}
+.p{padding-inline:clamp(18px,3.2vw,44px)}
+.nav{position:fixed;z-index:10;top:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:2px;background:#fff;border-radius:18px;padding:6px;box-shadow:0 8px 30px #0a1b3d24}
+.nav a{min-height:44px;display:flex;align-items:center;padding:0 15px;border-radius:12px;text-decoration:none;font-weight:600;white-space:nowrap}
+.nav a:hover{background:var(--pale)}.nav .lg{font-weight:800;font-size:20px;letter-spacing:-.05em}.nav .go{background:var(--ink);color:#fff}.nav .go:hover{background:#24407c}
+/* Pembuka: foto senyum menyatu dengan warna panel */
+.hero{position:relative;margin:10px;border-radius:36px;background:var(--sky);min-height:calc(100svh - 20px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:120px clamp(18px,3.4vw,48px) clamp(26px,3.4vw,46px)}
+.hero>img{position:absolute;right:0;top:0;height:100%;width:74%;object-position:100% 40%;mix-blend-mode:multiply}
+.hero>div{position:relative;max-width:60%}
+h1{font-size:clamp(52px,8.3vw,128px);letter-spacing:-.065em;line-height:.92}
+.hero p{font-size:20px;margin:22px 0 16px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{min-height:52px;padding:0 20px;border-radius:16px;border:0;background:#fff;font-weight:650}
+.ch button:hover{background:var(--lemon)}.ch button:active{background:#F2CF1D}
+/* Chat janji temu */
+.chat{display:grid;grid-template-columns:1fr minmax(0,560px);gap:40px 70px;padding-block:120px;align-items:start}
+.chat>div:first-child{position:sticky;top:110px}.chat>div>p{font-size:20px;color:var(--soft);margin-top:20px;max-width:21em}
+.box{background:var(--pale);border-radius:34px;padding:20px;display:flex;flex-direction:column;min-height:600px}
+.log{display:flex;flex-direction:column;gap:8px;flex:1;padding-bottom:18px}
+.b{max-width:84%;padding:13px 18px;border-radius:22px;background:#fff;align-self:flex-start;border-bottom-left-radius:7px;animation:naik .35s cubic-bezier(.2,.9,.25,1)}
+.b.me{align-self:flex-end;background:var(--ink);color:#fff;border-radius:22px 22px 7px 22px}
+.b b{display:block;font-size:22px;letter-spacing:-.03em;line-height:1.2;margin:2px 0 4px}
+@keyframes naik{from{transform:translateY(14px);opacity:0}}
+.opt .ch button{background:#fff}.opt .ch button:hover{background:var(--lemon)}
+.opt form{display:grid;grid-template-columns:1fr auto;gap:8px}.opt label{grid-column:1/-1;font-weight:650}
+.opt input{min-width:0;min-height:56px;border:2px solid #6F7FA3;border-radius:16px;padding:0 16px;background:#fff}
+.send{min-height:56px;padding:0 24px;border:0;border-radius:16px;background:var(--ink);color:#fff;font-weight:650;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.send:hover{background:#24407c}.send:active{background:#050e22}
+.err{grid-column:1/-1;color:#A81C1C;font-weight:600;min-height:1.5em}
+.again{border:0;background:none;text-decoration:underline;min-height:44px;padding:0 10px;text-underline-offset:4px}
+/* Layanan: panel melebar saat dipilih */
+.svc h2{margin-bottom:40px}
+.pan{display:flex;gap:10px;height:min(74svh,600px)}
+.s{flex:1;position:relative;border-radius:30px;overflow:hidden;border:0;padding:0;text-align:left;color:#fff;transition:flex-grow .55s cubic-bezier(.2,.9,.25,1);background:var(--ink);min-width:0;isolation:isolate}
+.s img{position:absolute;inset:0;width:100%;height:100%;z-index:-2;transition:scale .6s}.s:hover img{scale:1.04}
+.s::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0a1b3d33,#0a1b3de8)}
+.s[aria-expanded=true]{flex-grow:5.2}
+.s:focus-visible{outline-offset:-7px;outline-color:var(--lemon)}
+.s strong{position:absolute;left:24px;bottom:24px;font-size:22px;letter-spacing:-.03em;writing-mode:vertical-rl;rotate:180deg;white-space:nowrap;line-height:1.1}
+.s .d{position:absolute;inset:auto 28px 28px;display:none;width:max-content;max-width:calc(100% - 56px)}
+.s[aria-expanded=true] strong{display:none}.s[aria-expanded=true] .d{display:block;animation:naik .5s .1s both}
+.s .d i{font-style:normal;display:block;font-weight:700;font-size:clamp(34px,4.4vw,62px);letter-spacing:-.05em;line-height:1}
+.s .d span{display:block;margin-top:12px;font-size:18px}.s .d em{font-style:normal;display:inline-block;margin-top:16px;background:var(--lemon);color:var(--ink);font-weight:700;border-radius:12px;padding:8px 14px}
+.nt{color:var(--soft);margin-top:18px}
+/* Satu jam pertama: lebar kotak mengikuti menit */
+.hr{padding-block:130px}.hr h2{margin-bottom:40px}
+.bl{display:flex;gap:8px;list-style:none;padding:0}
+.bl li{border-radius:26px;padding:22px;min-height:290px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;background:var(--pale);min-width:0}
+.bl li:nth-child(1){flex:13}.bl li:nth-child(2){flex:16;background:var(--sky)}.bl li:nth-child(3){flex:26;background:var(--ink);color:#fff}.bl li:nth-child(4){flex:13;background:var(--lemon)}
+.bl b{font-size:clamp(46px,5.4vw,80px);letter-spacing:-.06em;line-height:.9}.bl b small{font-size:18px;letter-spacing:-.01em;margin-left:5px}
+/* Tanya */
+.ask{margin:0 10px;border-radius:36px;background:var(--pale);padding-block:90px;display:grid;grid-template-columns:4fr 6fr;gap:40px 70px}
+.ask h2{font-size:clamp(38px,4.8vw,68px)}
+details{background:#fff;border-radius:22px;margin-bottom:8px}
+summary{list-style:none;font-weight:700;font-size:20px;letter-spacing:-.02em;padding:20px 64px 20px 22px;position:relative;border-radius:22px}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:14px;top:50%;translate:0 -50%;width:38px;height:38px;border-radius:12px;background:var(--pale);display:grid;place-items:center;font-size:24px;font-weight:500}
+summary:hover::after{background:var(--lemon)}details[open] summary::after{content:"\2212"}details p{padding:0 60px 22px 22px;color:#36466A}
+footer{padding-block:80px 26px}.sig{font-size:31vw;font-weight:800;letter-spacing:-.08em;line-height:.74;margin-left:-.05em;color:var(--sky);padding-bottom:.09em}
+.foot{display:flex;justify-content:space-between;gap:12px 40px;flex-wrap:wrap;font-size:15px;color:var(--soft);margin-top:44px}
+@media (max-width:820px){
+ .hero{border-radius:28px;padding-top:0;min-height:0}.hero>img{position:static;width:calc(100% + 2*clamp(18px,3.4vw,48px));margin-inline:calc(-1*clamp(18px,3.4vw,48px));height:46svh;object-position:88% 40%}.hero>div{max-width:none;margin-top:18px}
+ .chat{grid-template-columns:1fr;padding-block:80px}.chat>div:first-child{position:static}.box{padding:14px;border-radius:28px;min-height:540px}
+ .pan{flex-direction:column;height:auto}.s{flex:none;height:78px;transition:height .45s cubic-bezier(.2,.9,.25,1);border-radius:24px}.s[aria-expanded=true]{height:360px}.s strong{writing-mode:horizontal-tb;rotate:none;bottom:50%;translate:0 50%;left:22px}
+ .hr{padding-block:86px}.bl{flex-direction:column}.bl li{min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;flex:none!important}.bl b{min-width:2.5em}.bl li:nth-child(3){padding-block:52px}.bl li:nth-child(2){padding-block:32px}
+ .ask{grid-template-columns:1fr;padding-block:60px;border-radius:28px}details p{padding-right:22px}
 }
-@media (max-width:460px){header{flex-wrap:wrap;gap:0 20px;padding:12px 0}nav{margin-left:-12px}.w,.hero .l{width:calc(100% - 36px)}.f{grid-template-columns:1fr}ol li{grid-template-columns:86px 1fr}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:420px){.nav a{padding:0 11px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header class="w" id="atas"><a class="logo" href="#atas">Klinik Gigi Sela</a><nav aria-label="Utama"><a href="#biaya">Biaya</a><a href="#tanya">Tanya jawab</a><a href="#janji">Buat janji</a></nav></header>
+<nav class="nav" aria-label="Utama"><a class="lg" href="#atas">sela</a><a href="#layanan">Layanan</a><a href="#tanya">Tanya</a><a class="go" href="#chat">Buat janji</a></nav>
 <main>
-<section class="hero">
- <div class="l"><h1>Tahu biayanya sebelum duduk di kursi periksa</h1><p>Periksa, tambal, dan bersihkan karang gigi. Dokter menjelaskan pilihannya dulu, kamu yang memutuskan.</p>
-  <form class="quick" id="quick"><div><label for="q">Apa yang kamu rasakan?</label><select id="q"></select></div><button class="btn">Lanjut pilih jadwal</button></form></div>
- <img src="https://images.unsplash.com/photo-1704455306251-b4634215d98f?auto=format&fit=crop&w=1300&h=1000&q=75" width="1300" height="1000" fetchpriority="high" alt="Ruang periksa gigi yang terang dengan kursi periksa abu-abu">
+<section class="hero" id="atas">
+ <img src="https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?auto=format&fit=crop&w=1800&q=78" width="1800" height="1200" fetchpriority="high" alt="Senyum dengan gigi rapi dilihat dari dekat">
+ <div><h1>Giginya kenapa?</h1><p>Pilih yang paling mirip. Kami jawab dengan biayanya.</p><div class="ch" id="q0"></div></div>
 </section>
-<section class="cost w" id="biaya"><div class="ch"><h2>Layanan dan biaya mulai</h2><p>Harga sudah termasuk pemeriksaan. Kalau butuh tindakan lain, rinciannya diberikan dulu sebelum dikerjakan.</p></div><div id="rows"></div></section>
-<figure class="wide"><img loading="lazy" src="https://images.unsplash.com/photo-1762625570087-6d98fca29531?auto=format&fit=crop&w=1900&h=1000&crop=bottom&q=75" width="1900" height="1000" alt="Ruang tunggu putih dengan deretan kursi hitam dan tanaman"><figcaption class="w">Ruang tunggu. Datang 10 menit sebelum jadwal sudah cukup.</figcaption></figure>
-<section class="first w">
- <img loading="lazy" src="https://images.unsplash.com/photo-1777444969135-caf869407707?auto=format&fit=crop&w=900&h=1120&q=75" width="900" height="1120" alt="Dokter gigi memeriksa hasil rontgen gigi di layar terang">
- <div><h2>Kunjungan pertama, sekitar satu jam</h2><ol><li><time>10 menit</time><span>Isi riwayat kesehatan dan obat yang sedang diminum.</span></li><li><time>15 menit</time><span>Dokter memeriksa gigi dan gusi, difoto rontgen kalau perlu.</span></li><li><time>25 menit</time><span>Hasilnya dijelaskan. Tindakan ringan bisa langsung dikerjakan kalau kamu setuju.</span></li><li><time>10 menit</time><span>Kamu menerima rencana perawatan dan rincian biaya.</span></li></ol></div>
-</section>
-<section class="ask" id="tanya"><div class="w"><h2>Yang sering ditanyakan</h2><div>
+<section class="chat p" id="chat"><div><h2>Buat janji sambil chat</h2><p>Empat jawaban singkat, lalu kirim ke WhatsApp klinik. Klinik tutup hari Minggu.</p></div>
+ <div class="box"><div class="log" id="log" role="log" aria-label="Percakapan"></div><div class="opt" id="opt"></div></div></section>
+<section class="svc p" id="layanan"><h2>Layanan dan biaya</h2><div class="pan" id="pan"></div><p class="nt">Harga mulai, sudah termasuk pemeriksaan. Tindakan lain dibahas dulu sebelum dikerjakan.</p></section>
+<section class="hr p"><h2>Satu jam pertamamu</h2><ol class="bl"><li><b>10<small>menit</small></b>Isi riwayat kesehatan dan obat yang diminum</li><li><b>15<small>menit</small></b>Dokter memeriksa gigi dan gusi, difoto kalau perlu</li><li><b>25<small>menit</small></b>Hasilnya dijelaskan. Tindakan ringan langsung dikerjakan kalau kamu setuju</li><li><b>10<small>menit</small></b>Terima rencana dan rincian biaya</li></ol></section>
+<section class="ask p" id="tanya"><h2>Sebelum kamu tanya</h2><div>
  <details open><summary>Bisa pakai BPJS atau asuransi?</summary><p>Belum bisa BPJS. Untuk asuransi swasta, kami siapkan kuitansi dan surat dokter supaya bisa kamu klaim sendiri.</p></details>
- <details><summary>Terima pasien anak?</summary><p>Ya, mulai dari gigi susu pertama. Orang tua boleh menemani di dalam ruang periksa.</p></details>
- <details><summary>Bisa bayar dengan apa?</summary><p>Tunai, QRIS, kartu debit, dan kartu kredit.</p></details>
- <details><summary>Kalau gigi saya sakit malam hari?</summary><p>Kirim pesan dan kami carikan jadwal paling pagi. Kalau bengkak sampai susah menelan atau bernapas, segera ke IGD rumah sakit terdekat.</p></details>
-</div></div></section>
-<section class="book w" id="janji"><div><h2>Buat janji</h2><p>Pilih jadwalnya, lalu kirim lewat WhatsApp. Hari Minggu klinik tutup.</p></div>
- <form class="f" id="form" novalidate>
-  <div><label for="sv">Layanan</label><select id="sv"></select></div><div><label for="dy">Hari</label><select id="dy"></select></div>
-  <fieldset class="full"><legend>Jam</legend><div class="t" id="tm"></div></fieldset>
-  <div class="full"><label for="nm">Nama pasien</label><input class="in" id="nm" autocomplete="name" aria-describedby="er"><p class="err" id="er"></p></div>
-  <button class="btn full">Kirim lewat WhatsApp</button><p class="hint full">Ini website konsep. WhatsApp akan terbuka dengan pesan yang sudah tertulis, dan kamu pilih sendiri penerimanya.</p>
- </form></section>
+ <details><summary>Terima pasien anak?</summary><p>Ya, mulai dari gigi susu pertama. Orang tua boleh menemani di ruang periksa.</p></details>
+ <details><summary>Bayarnya bisa pakai apa?</summary><p>Tunai, QRIS, kartu debit, dan kartu kredit.</p></details>
+ <details><summary>Kalau sakitnya malam hari?</summary><p>Kirim pesan, kami carikan jadwal paling pagi. Kalau bengkak sampai susah menelan atau bernapas, segera ke IGD rumah sakit terdekat.</p></details>
+</div></section>
 </main>
-<footer><div class="w"><p>Website konsep. Klinik, layanan, dan biayanya fiktif, bukan layanan medis. Foto dari Unsplash.</p><p>Desain dan pembuatan: <a href="https://bara-portfolio-amber.vercel.app/">Bara Widiandika</a></p></div></footer>
+<footer class="p"><p class="sig" aria-hidden="true">sela</p><div class="foot"><p>Website konsep. Klinik, layanan, dan biayanya fiktif, bukan layanan medis. Foto dari Unsplash.</p><p>Desain dan pembuatan: <a href="https://bara-portfolio-amber.vercel.app/">Bara Widiandika</a></p></div></footer>
 <script>
 const $=q=>document.querySelector(q),rp=n=>'Rp'+n.toLocaleString('id-ID');
-const S=[['Periksa gigi','Cek gigi dan gusi, 30 menit',150000],['Bersihkan karang gigi','Rahang atas dan bawah, 45 menit',300000],['Tambal gigi','Satu gigi, warna disamakan, 45 menit',350000],['Cabut gigi','Satu gigi tanpa operasi, 45 menit',400000],['Konsultasi saraf gigi','Termasuk rontgen satu gigi, 45 menit',250000]];
-const Q=[['Mau cek rutin',0],['Ngilu kalau kena dingin',0],['Ada karang atau gusi berdarah',1],['Gigi berlubang',2],['Nyut-nyutan sampai susah tidur',4],['Gigi goyang atau mau dicabut',0]];
-const op=(a,f)=>a.map((x,i)=>`<option value="${i}">${f(x)}</option>`).join('');
-$('#q').innerHTML=op(Q,x=>x[0]);$('#sv').innerHTML=op(S,x=>x[0]);
-$('#rows').innerHTML=S.map((s,i)=>`<div class="row"><b>${s[0]}</b><span>${s[1]}</span><span class="rp">${rp(s[2])}</span><button class="pick" data-i="${i}" aria-label="Pilih ${s[0]}">Pilih</button></div>`).join('');
-const D=[];for(const d=new Date();D.length<7;){d.setDate(d.getDate()+1);if(d.getDay())D.push(d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'}))}
-$('#dy').innerHTML=op(D,x=>x);const T=['09.00','10.00','11.00','13.00','15.00','17.00','19.00'];
-$('#tm').innerHTML=T.map((t,i)=>`<label><input type="radio" name="t" value="${t}" ${i?'':'checked'}>${t}</label>`).join('');
-const go=i=>{$('#sv').value=i;$('#janji').scrollIntoView();$('#sv').focus({preventScroll:true})};
-$('#rows').onclick=e=>{const b=e.target.closest('.pick');b&&go(b.dataset.i)};
-$('#quick').onsubmit=e=>{e.preventDefault();go(Q[$('#q').value][1])};
-$('#form').onsubmit=e=>{e.preventDefault();const n=$('#nm').value.trim();$('#nm').setAttribute('aria-invalid',!n);$('#er').textContent=n?'':'Tulis nama pasiennya dulu.';if(!n)return $('#nm').focus();
- open('https://wa.me/?text='+encodeURIComponent(`Halo Klinik Gigi Sela, saya mau buat janji.\nNama: ${n}\nLayanan: ${S[$('#sv').value][0]}\nJadwal: ${D[$('#dy').value]}, jam ${e.target.t.value}`),'_blank','noopener')};
+const S=[['Periksa gigi','Cek gigi dan gusi, 30 menit',150000,'1606811841689-23dfddce3e95'],['Bersihkan karang','Rahang atas dan bawah, 45 menit',300000,'1771442873038-dda05b6ca447'],['Tambal gigi','Satu gigi, warna disamakan, 45 menit',350000,'1698749778813-ad5f2814e50f'],['Cabut gigi','Satu gigi tanpa operasi, 45 menit',400000,'1704455306251-b4634215d98f'],['Saraf gigi','Konsultasi dan rontgen satu gigi, 45 menit',250000,'1777444969135-caf869407707']];
+const Q=[['Berlubang',2],['Ngilu',0],['Nyut-nyutan',4],['Gusi berdarah',1],['Goyang',0],['Cuma mau cek',0]];
+const D=[];for(const d=new Date();D.length<6;){d.setDate(d.getDate()+1);if(d.getDay())D.push(d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'short'}))}
+const T=['09.00','11.00','13.00','15.00','17.00','19.00'];
+let a={};
+const say=(t,me)=>{const e=document.createElement('div');e.className='b'+(me?' me':'');if(typeof t=='string')e.textContent=t;else e.append(...t);$('#log').append(e)};
+const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
+// Tiap langkah: tampilkan pilihan, catat jawaban, lanjut ke pertanyaan berikutnya
+function ask(list,cb,foc=true){const w=document.createElement('div');w.className='ch';list.forEach((x,i)=>{const b=el('button',x);b.onclick=()=>{say(x,1);cb(i)};w.append(b)});$('#opt').replaceChildren(w);if(foc)w.firstChild.focus({preventScroll:true})}
+function start(foc){a={};$('#log').replaceChildren();say('Halo, saya asisten Klinik Sela. Giginya kenapa?');ask(Q.map(q=>q[0]),pickQ,foc)}
+function pickQ(i){a.s=S[Q[i][1]];say(['Yang cocok:',el('b',a.s[0]),el('span',`${a.s[1]}. Mulai ${rp(a.s[2])}. Ini panduan awal, dokter yang memastikan.`)]);say('Mau datang hari apa?');ask(D,j=>{a.d=D[j];say('Jam berapa?');ask(T,k=>{a.t=T[k];say('Terakhir, atas nama siapa?');name()})})}
+function name(){const f=document.createElement('form');f.noValidate=true;f.innerHTML='<label for="nm">Nama pasien</label><input id="nm" autocomplete="name" aria-describedby="er"><button class="send">Lanjut</button><p class="err" id="er" role="alert"></p>';
+ f.onsubmit=e=>{e.preventDefault();const n=$('#nm').value.trim();if(!n){$('#nm').setAttribute('aria-invalid',true);$('#er').textContent='Tulis nama pasiennya dulu.';return $('#nm').focus()}
+ say(n,1);say([el('span','Siap, '+n+'.'),el('b',`${a.d}, jam ${a.t}`),el('span',a.s[0]+', mulai '+rp(a.s[2])+'.')]);say('Ini website konsep, jadi WhatsApp akan terbuka dan kamu pilih sendiri penerimanya.');
+ const l=el('a','Kirim ke WhatsApp');l.className='send';l.target='_blank';l.rel='noopener';l.href='https://wa.me/?text='+encodeURIComponent(`Halo Klinik Gigi Sela, saya mau buat janji.\nNama: ${n}\nLayanan: ${a.s[0]}\nJadwal: ${a.d}, jam ${a.t}`);
+ const r=el('button','Ulangi dari awal');r.className='again';r.onclick=()=>start(true);$('#opt').replaceChildren(l,r);l.focus({preventScroll:true})};
+ $('#opt').replaceChildren(f);$('#nm').focus({preventScroll:true})}
+$('#q0').innerHTML=Q.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join('');
+$('#q0').onclick=e=>{const b=e.target.closest('button');if(!b)return;start(false);say(b.textContent,1);pickQ(+b.dataset.i);$('.box').scrollIntoView({block:'center'})};
+$('#pan').innerHTML=S.map((s,i)=>`<button class="s" aria-expanded="${i==0}"><img loading="lazy" src="https://images.unsplash.com/photo-${s[3]}?auto=format&fit=crop&w=1000&h=900&q=75" width="1000" height="900" alt=""><strong>${s[0]}</strong><span class="d"><i>${s[0]}</i><span>${s[1]}</span><em>Mulai ${rp(s[2])}</em></span></button>`).join('');
+const op=b=>{for(const x of $('#pan').children)x.setAttribute('aria-expanded',x==b)};
+$('#pan').onclick=e=>{const b=e.target.closest('.s');b&&op(b)};
+start(false);
 </script>
 </body>
 </html>
