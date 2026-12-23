@@ -16,7 +16,7 @@ body{font:500 17px/1.55 Jkt,system-ui,sans-serif;color:var(--ink);background:#ff
 img{display:block;object-fit:cover}a{color:inherit;text-underline-offset:4px}
 button,input{font:inherit;color:inherit}button,a,summary{cursor:pointer}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-h1,h2,h3{font-weight:700;letter-spacing:-.05em;line-height:1;text-wrap:balance}
+h1,h2,h3{font-weight:700;letter-spacing:-.045em;word-spacing:.08em;line-height:1;text-wrap:balance}
 h2{font-size:clamp(40px,6vw,86px)}
 .p{padding-inline:clamp(18px,3.2vw,44px)}
 .nav{position:fixed;z-index:10;top:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:2px;background:#fff;border-radius:18px;padding:6px;box-shadow:0 8px 30px #0a1b3d24}
@@ -25,7 +25,7 @@ h2{font-size:clamp(40px,6vw,86px)}
 /* Pembuka: foto senyum menyatu dengan warna panel */
 .hero{position:relative;margin:10px;border-radius:36px;background:var(--sky);min-height:calc(100svh - 20px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:120px clamp(18px,3.4vw,48px) clamp(26px,3.4vw,46px)}
 .hero>img{position:absolute;right:0;top:0;height:100%;width:74%;object-position:100% 40%;mix-blend-mode:multiply}
-.hero>div{position:relative;max-width:60%}
+.hero>div{position:relative;max-width:60%}.hero .ch{max-width:460px}
 h1{font-size:clamp(52px,8.3vw,128px);letter-spacing:-.065em;line-height:.92}
 .hero p{font-size:20px;margin:22px 0 16px}
 .ch{display:flex;flex-wrap:wrap;gap:8px}
