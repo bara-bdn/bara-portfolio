@@ -1,0 +1,1 @@
+screen_("balmore",{"t":"pop","h":60,"w":216,"html":"<div class=\"a cem\" style=\"left:0px;top:0px;width:216px;height:56px\"><div class=\"a t c2l\" style=\"left:132px;top:16px;width:68px;height:24px\"><span style=\"left: 0px; top: 17.69px; letter-spacing: -0.7px;\">Withdraw</span></div></div>"})

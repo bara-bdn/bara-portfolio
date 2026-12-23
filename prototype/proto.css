@@ -1,0 +1,120 @@
+:root{--navy:#1c3a4f;--blue:#3990ca;--cyan:#1abfde;--ink:#333;--vh:100vh}
+html{background:#f4f4f4}
+body{margin:0;font-family:"Inter Variable",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid #1abfde;outline-offset:2px}
+#root{display:flex;width:1440px;margin:0 auto;min-height:var(--vh)}
+#main{position:relative;flex:1;min-width:0}
+/* screens: absolute layout from the design, with a sticky header and footer */
+.scr{position:relative;overflow:clip;animation:in .22s ease-out}
+.scr.full{background:#fff}
+.scr.still{animation:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.scr.app>.a:first-child{display:flex;flex-direction:column;position:relative!important;height:100%!important;width:1160px!important;left:0!important;top:0!important;overflow:visible!important}
+.scr.app>.a:first-child>[data-k=nav]{position:sticky;top:0!important;left:0!important;z-index:20;flex:none;background:#fff}
+.scr.app>.a:first-child>[data-k=foot]{position:sticky;bottom:0;top:auto!important;left:0!important;margin-top:auto;z-index:20;flex:none}
+[data-k=toast]{z-index:30;transition:opacity .3s,transform .3s;animation:drop .35s ease-out .15s both}
+[data-k=toast].gone{opacity:0;transform:translateY(-12px);pointer-events:none}
+@keyframes drop{from{opacity:0;transform:translateY(-16px)}}
+[data-k=cards].scroll{overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;border:solid transparent;border-width:8px 0;margin-top:-8px;cursor:grab}
+[data-k=cards].scroll::-webkit-scrollbar{display:none}
+[data-k=cards].scroll.drag{cursor:grabbing;user-select:none}
+/* clickable things */
+.hot{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hot[data-k=btn],.hot.press{transition:filter .15s}
+.hot[data-k=btn]:hover{filter:brightness(1.07)}
+.hot[data-k=btn]:active{filter:brightness(.93)}
+.row:hover{box-shadow:0 4px 16px rgba(28,58,79,.16)}
+.zone{position:absolute;z-index:25;border-radius:20px}
+body.flash .hot{box-shadow:0 0 0 3px rgba(26,191,222,.75)!important;background-color:rgba(26,191,222,.14)}
+.t{user-select:text}.hot .t,.hot.t{user-select:none}
+[data-k=c0],[data-k=c1],[data-k=r0],[data-k=r1]{cursor:pointer}
+/* sidebar */
+#side{position:sticky;top:0;width:280px;height:var(--vh);flex:none;background:var(--navy);color:#d0d0d0;z-index:21;display:flex;flex-direction:column;padding:24px;box-sizing:border-box;overflow:auto;scrollbar-width:none}
+#side .logo{position:relative;height:44px;flex:none;margin-bottom:24px;display:block;width:200px;text-align:left}
+#side h2{font:500 12px/16px "Exo 2 Variable",sans-serif;color:#fafafa;letter-spacing:.02em;margin:0;padding:14px 0 2px;border-top:1px solid #687c8a}
+#side .si{display:flex;align-items:center;gap:8px;height:44px;margin-top:6px;width:232px;border-radius:100px;font-size:14px;text-align:left;transition:padding .18s,background-color .15s}
+#side .si:hover{background:rgba(255,255,255,.08);padding-left:12px}
+#side .si.on{background:linear-gradient(97deg,#1abfde,#3990ca 51%,#26587c);color:#fafafa;padding-left:24px;font-weight:500}
+#side .ic{position:relative;width:24px;height:24px;flex:none}
+#side .ic path{fill:currentColor}
+#side .sp{height:22px;flex:0 1 22px}
+#side .end{margin-top:auto;padding-top:16px}
+#side .out{color:#ed8b8b}
+/* overlays */
+#overlay{position:fixed;inset:0;z-index:60;overflow:auto;background:rgba(0,0,0,.6);display:flex;padding:24px 24px 90px;box-sizing:border-box;animation:fade .18s}
+#overlay.pop{background:none;padding:0;overflow:visible}
+#overlay .box{position:relative;margin:auto;flex:none;animation:in .22s ease-out}
+#overlay .box.still{animation:none}
+#overlay.pop .box{position:absolute;margin:0;animation:in .15s ease-out}
+#overlay .box>.a{left:0!important;top:0!important}
+@keyframes fade{from{opacity:0}}
+.menu{background:#fff;border-radius:8px;box-shadow:0 6px 24px rgba(28,58,79,.24);padding:8px;min-width:180px;max-height:340px;overflow:auto}
+.menu button{display:block;width:100%;text-align:left;padding:11px 12px;border-radius:6px;font-size:14px;white-space:nowrap}
+.menu button:hover,.menu button:focus-visible{background:#d6e9f5}
+.menu button[aria-current=true]{color:#2f77a8;font-weight:600}
+input.ed{position:absolute;z-index:3;border:0;outline:0;background:none;padding:0;margin:0;font-family:"Inter Variable",sans-serif;color:var(--ink)}
+input.ed::placeholder{color:#8a8a8a}
+.empty{position:absolute;left:0;right:0;text-align:center;padding:64px 0;font-size:16px;color:#666}
+/* chart */
+.tip{position:absolute;z-index:22;pointer-events:none;background:#fff;border-radius:8px;box-shadow:0 4px 18px rgba(28,58,79,.25);padding:10px 12px;font-size:13px;line-height:20px;white-space:nowrap}
+.tip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.tip b{float:right;margin-left:18px;font-weight:600}
+.vline{position:absolute;z-index:21;width:1px;background:#1c3a4f;opacity:.35;pointer-events:none}
+.series{transition:opacity .2s,transform .45s cubic-bezier(.3,.8,.3,1)}
+.series.off{opacity:.07}
+/* guide */
+#guide{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;font-size:14px}
+#guide>button{white-space:nowrap;background:#0f2433;color:#fff;border-radius:100px;padding:12px 20px;font-weight:500;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+#guide>button:hover{background:#26587c}
+#guide .panel{position:absolute;bottom:58px;left:50%;transform:translateX(-50%);width:420px;background:#fff;border-radius:16px;box-shadow:0 12px 48px rgba(0,0,0,.32);padding:20px;box-sizing:border-box}
+#guide h3{font:500 20px/1.3 "Exo 2 Variable",sans-serif;margin:0 0 4px;color:var(--navy)}
+#guide p{margin:0 0 12px;color:#555;line-height:1.45}
+#guide .fl{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:8px}
+#guide .fl:hover{background:#e4f1f9}
+#guide .fl b{display:block;font-weight:600;color:var(--navy)}
+#guide .fl span{color:#666;font-size:13px}
+#guide .ft{border-top:1px solid #e3e3e3;margin-top:10px;padding-top:12px;display:flex;gap:18px;color:#2f77a8;font-weight:500}
+#note{position:fixed;left:50%;top:108px;transform:translate(-50%,-20px);background:#d9efe6;color:#0b5b3f;border:1px solid #1f8a63;border-radius:8px;padding:14px 20px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:90}
+#note.on{opacity:1;transform:translate(-50%,0)}
+#guide h4{margin:12px 0 8px;font-size:13px;font-weight:600;color:var(--navy)}
+#guide .mr{display:flex;flex-wrap:wrap;gap:6px}
+#guide .mr button{padding:6px 11px;border-radius:100px;background:#e4f1f9;color:#26587c;font-size:13px}
+#guide .mr button:hover{background:#cbe4f3}
+/* step bar */
+.steps{position:absolute;inset:0;display:flex;gap:10px;padding:0 16px;align-items:center}
+.steps button{flex:1;text-align:left;font-size:13px;color:#6a6a6a;line-height:18px;white-space:nowrap}
+.steps i{display:block;height:4px;border-radius:4px;background:#dfe6ea;margin-bottom:6px}
+.steps .done{color:#2f77a8}.steps .done i{background:#3990ca}
+.steps .now{color:var(--navy);font-weight:600}.steps .now i{background:linear-gradient(90deg,#1abfde,#3990ca)}
+/* landing sections */
+.ls{position:absolute;left:156px;width:1128px;display:grid;gap:48px;align-items:center;color:#535353}
+.ls h2{font:400 32px/1.3 "Exo 2 Variable",sans-serif;margin:0 0 14px}
+.ls p{font-size:16px;line-height:1.55;margin:0}
+.ls img{display:block}
+.ls>img{border-radius:20px;object-fit:cover;box-shadow:0 10px 36px rgba(28,58,79,.16)}
+.lb{margin-top:22px;border:1.5px solid #3990ca;border-radius:100px;color:#2f77a8;font-size:14px;font-weight:500;padding:11px 22px}
+.lb:hover{background:#e4f1f9}
+.hw,.fq{display:block}
+.hw ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:28px 0 0;padding:0}
+.hw li{background:#d6e9f5;border-radius:20px;padding:24px 28px 28px}
+.hw li img{height:132px;margin:0 auto 14px}
+.ls h3{font-size:18px;font-weight:600;margin:0 0 6px;color:var(--navy)}
+.fq>div{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;margin-top:20px}
+/* payment */
+.pay{padding:48px 156px;color:var(--ink)}
+.pay .pl{display:block;width:190px;margin:0 auto 44px}
+.pg{display:grid;grid-template-columns:1fr 420px;gap:48px;align-items:start}
+.pay h2{font:500 24px/1.3 "Exo 2 Variable",sans-serif;margin:0 0 4px;color:var(--navy)}
+.pay p{margin:0 0 20px;color:#666;font-size:14px}
+.pm{display:grid;grid-template-columns:28px 1fr;border:1px solid #cfd8dd;border-radius:12px;padding:16px 18px;margin-bottom:12px;font-size:16px;row-gap:3px}
+.pm i{width:18px;height:18px;border:2px solid #777;border-radius:50%;box-sizing:border-box;grid-row:span 2;margin-top:2px}
+.pm b{font-weight:600}.pm span{font-size:14px;color:#666}
+.pm.on{border-color:#3990ca;background:#e4f1f9}.pm.on i{border:6px solid #3990ca}
+.ps{background:#f4f6f7;border-radius:16px;padding:26px}
+.ps dl{display:grid;grid-template-columns:1fr auto;gap:14px;margin:20px 0 26px;font-size:15px}.ps dd{margin:0;text-align:right}
+.pb,.pc{display:block;width:100%;border-radius:100px;padding:14px;font-weight:500;text-align:center}
+.pb{background:linear-gradient(97deg,#1abfde,#3990ca 51%,#26587c);color:#fff}.pc{color:#2f77a8;margin-top:6px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body.modal #guide{display:none}
