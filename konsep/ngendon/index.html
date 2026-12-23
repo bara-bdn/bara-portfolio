@@ -22,8 +22,8 @@ h1,h2,h3{font-weight:600;letter-spacing:-.022em;line-height:1.1;text-wrap:balanc
 h2{font-size:clamp(30px,3.4vw,44px)}
 /* Pembuka: foto teras memenuhi layar */
 .hero{position:relative;min-height:min(100svh,900px);display:flex;flex-direction:column;color:#fff;background:#161D18;isolation:isolate}
-.hero>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 58%;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0b100ccc,#0b100c33 26%,#0b100c33 45%,#0b100ce0)}
+.hero>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 74%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0b100cd0,#0b100c40 24%,#0b100c55 42%,#0b100cf0 88%)}
 .hero :focus-visible{outline-color:#fff}
 header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0}
 .logo{font-weight:700;font-size:23px;letter-spacing:-.03em;text-decoration:none;padding:9px 0}
@@ -51,7 +51,6 @@ figcaption{font-size:15px;color:var(--soft);margin-top:10px}
 .c .t{display:grid;grid-template-columns:1fr auto;gap:2px 16px;margin-top:14px;align-items:start}
 .c h3{font-size:20px;letter-spacing:-.01em;line-height:1.3}
 .c .d{color:var(--soft);font-size:16px}
-.rp{font-variant-numeric:tabular-nums}
 .add{min-height:44px;min-width:104px;border:1px solid var(--ink);background:none;border-radius:4px;font-weight:600;font-size:16px;grid-column:2;grid-row:1/3}
 .add:hover{background:var(--ink);color:#fff}.add:active{background:#000}
 .add.in{background:var(--leaf);border-color:var(--leaf);color:#fff}
@@ -105,7 +104,7 @@ dialog .btn{width:100%;margin-top:auto}
 </head>
 <body>
 <div class="hero" id="atas">
- <img src="https://images.unsplash.com/photo-1731909997813-f3061fe69686?auto=format&fit=crop&w=1800&q=75" srcset="https://images.unsplash.com/photo-1731909997813-f3061fe69686?auto=format&fit=crop&w=900&q=70 900w,https://images.unsplash.com/photo-1731909997813-f3061fe69686?auto=format&fit=crop&w=1800&q=75 1800w" sizes="100vw" width="1800" height="2700" fetchpriority="high" alt="Teras kedai kopi dari kayu dengan banyak tanaman dan bangku di depan bar">
+ <img src="https://images.unsplash.com/photo-1667870703611-f966997e8c52?auto=format&fit=crop&w=1800&q=75" srcset="https://images.unsplash.com/photo-1667870703611-f966997e8c52?auto=format&fit=crop&w=900&q=70 900w,https://images.unsplash.com/photo-1667870703611-f966997e8c52?auto=format&fit=crop&w=1800&q=75 1800w" sizes="100vw" width="1800" height="2405" fetchpriority="high" alt="Halaman kedai dengan meja, kursi, kaktus tinggi, dan rumah beratap genteng">
  <header class="w"><a class="logo" href="#atas">Ngendon</a><nav aria-label="Utama"><a href="#menu">Menu</a><a href="#ruang">Ruang</a><a href="#datang">Datang</a></nav></header>
  <div class="open w">
   <div><h1>Kedai kopi di halaman belakang rumah</h1><p>Kopi susu, makanan rumahan, dan teras yang teduh dari pagi sampai malam.</p><a class="btn" href="#menu">Lihat menu dan pesan</a></div>
@@ -143,7 +142,7 @@ const M=[
  ['bola','','1695712576568-be85f78a4881','Bola pisang goreng','Isi lima, ditabur gula halus',21000,'Bola pisang goreng di atas daun pisang'],
  ['pangsit','','1766566959672-257837bc6c76','Pangsit goreng','Dengan saus asam manis',25000,'Pangsit goreng dengan saus merah'],
  ['jajan','','1738225734433-9fb17ed770a4','Jajan pasar','Pilih lima, datang tiap pagi',20000,'Aneka jajan pasar di atas daun pisang']]]];
-const R=[['Halaman','Meja besi di antara tanaman. Teduh setelah jam tiga, dan boleh merokok.','1667870703611-f966997e8c52','Meja dan kursi besi di halaman yang dikelilingi tanaman'],['Ruang kaca','Ruang ber-AC dengan pemandangan dinding hijau. Paling tenang untuk kerja.','1676260808397-67ead2bbe666','Ruang dengan jendela kaca besar menghadap dinding tanaman'],['Meja panjang','Untuk datang ramai-ramai. Bisa dipesan dulu kalau lebih dari enam orang.','1555396273-367ea4eb4db5','Ruang kafe luas dengan meja kayu dan langit-langit tinggi']];
+const R=[['Bar luar','Bangku di depan bar, menghadap halaman. Boleh merokok di sini.','1731484059864-eb462a17bd6a','Bar terbuka dengan bangku kayu dan beberapa orang memesan'],['Ruang kaca','Ruang ber-AC dengan pemandangan dinding hijau. Paling tenang untuk kerja.','1676260808397-67ead2bbe666','Ruang dengan jendela kaca besar menghadap dinding tanaman'],['Meja panjang','Untuk datang ramai-ramai. Bisa dipesan dulu kalau lebih dari enam orang.','1555396273-367ea4eb4db5','Ruang kafe luas dengan meja kayu dan langit-langit tinggi']];
 const all=M.flatMap(m=>m[2]),cart={},by=i=>all.find(a=>a[0]==i);
 $('#menu').innerHTML=M.map(([t,s,l])=>`<div class="mh"><h2>${t}</h2><p>${s}</p></div><div class="g">${l.map(([i,k,p,n,d,r,alt])=>`<article class="c ${k}"><img loading="lazy" src="${U(p,k=='a'?1000:700,k=='a'?740:k=='b'?720:480)}" width="${k=='a'?1000:700}" height="${k=='a'?740:k=='b'?720:480}" alt="${alt}"><div class="t"><div><h3>${n}</h3><p class="d">${d}</p><p class="rp">${rp(r)}</p></div><button class="add" data-i="${i}" aria-label="Tambah ${n}">Tambah</button></div></article>`).join('')}</div>`).join('');
 $('.txt').innerHTML=R.map(([n,d,p,a],i)=>`<section data-r="${i}"><img loading="lazy" src="${U(p,800,640)}" width="800" height="640" alt="${a}"><h3>${n}</h3><p>${d}</p></section>`).join('');
