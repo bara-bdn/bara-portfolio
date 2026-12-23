@@ -3,207 +3,167 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ngendon, kafe untuk duduk lama (website konsep)</title>
-<meta name="description" content="Website konsep untuk kafe fiktif Ngendon. Geser jam datangmu, lihat menu yang pas, lalu susun pesanan.">
+<title>Ngendon, kedai kopi di halaman belakang (website konsep)</title>
+<meta name="description" content="Website konsep untuk kedai kopi fiktif Ngendon: menu, pesan lewat WhatsApp, dan suasana tempatnya.">
+<link rel="preconnect" href="https://images.unsplash.com">
 <style>
-@font-face{font-family:Capra;src:url(fonts/caprasimo.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Famil;src:url(fonts/familjen.woff2) format("woff2");font-weight:400 700;font-display:swap}
-/* Warna halaman mengikuti jam: pagi, siang, sore, malam */
-:root{--sky:#CFE3EE;--wall:#F6D66B;--ink:#1F2A44;--soft:#3C4763;--card:#FFF8E1;--cardink:#1F2A44;--cardsoft:#4C5570;--hot:#B5341C;--onhot:#fff;--sun:#FFF4C2;--floor:#B5341C}
-[data-fase=siang]{--sky:#8CC7E8;--wall:#FFE48A;--sun:#FFFFFF;--floor:#C2411F}
-[data-fase=sore]{--sky:#F39A5B;--wall:#F9C46B;--ink:#2B1730;--soft:#4A2A45;--sun:#FFE08A;--floor:#7E2436;--hot:#7E2436}
-[data-fase=malam]{--sky:#141B3A;--wall:#24305E;--ink:#FCE9B8;--soft:#C9C3D6;--sun:#F3EBD2;--floor:#0E1330;--hot:#F9B84A;--onhot:#1B1530;--card:#FFF3D2}
+@font-face{font-family:Schib;src:url(fonts/schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--ink:#161D18;--soft:#59625B;--line:#D9DDD8;--leaf:#2B5A38;--paper:#fff}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font:400 18px/1.55 Famil,system-ui,sans-serif;background:var(--wall);color:var(--ink);transition:background .5s,color .5s}
-a{color:inherit}
-button,a,label,input[type=range]{cursor:pointer}
-button{font:inherit;color:inherit}
-button:disabled{cursor:not-allowed;opacity:.45}
-:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-h1,h2{font-family:Capra,Georgia,serif;font-weight:400;line-height:1;text-wrap:balance}
-.w{width:min(1160px,100% - 40px);margin-inline:auto}
-.note{background:#1F2A44;color:#FFF8E1;font-size:15px;padding:9px 0;text-align:center}
-/* Hero */
-.hero{position:relative;background:var(--sky);transition:background .5s;overflow:hidden}
-header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;position:relative;z-index:2}
-.logo{font:400 30px/1 Capra,serif;text-decoration:none;padding:7px 0}
-nav{display:flex;gap:6px}
-nav a{text-decoration:none;padding:10px 12px;font-weight:600}
-nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-.hero .w{position:relative}
-.say{position:relative;z-index:2;padding:30px 0 0;max-width:900px}
-h1{font-size:clamp(50px,5.5vw,78px)}
-.say>p{font-size:21px;margin-top:18px;max-width:27em}
-.scene{display:block;width:100%;height:auto;margin-top:-205px;position:relative;z-index:1;overflow:visible}
-.scene *{transition:fill .5s}
-#sun{transition:transform .35s ease-out,fill .5s}
-/* Pengatur jam */
-.jam{background:var(--floor);color:#FFF3D2;transition:background .5s;padding:30px 0 44px}
-.jam .w{display:grid;grid-template-columns:auto 1fr;gap:12px 44px;align-items:center}
-#clock{font:400 clamp(64px,9vw,112px)/1 Capra,serif;min-width:2.75em;font-variant-numeric:tabular-nums}
-.jam label{font-weight:600;font-size:19px}
-input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;display:block}
-input[type=range]::-webkit-slider-runnable-track{height:6px;background:#FFF3D2;border-radius:3px}
-input[type=range]::-moz-range-track{height:6px;background:#FFF3D2;border-radius:3px}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-16px;border-radius:50%;background:#F9B84A;border:5px solid #FFF3D2}
-input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#F9B84A;border:5px solid #FFF3D2}
-#tip{grid-column:1/-1;font-size:21px;max-width:40em;min-height:3.1em}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{font:400 17px/1.6 Schib,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+img{display:block;width:100%;height:auto;background:#E6E9E4}
+a{color:inherit;text-underline-offset:4px}
+button,input,textarea{font:inherit;color:inherit}
+button,a,label{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.4}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+.w{width:min(1240px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-weight:600;letter-spacing:-.022em;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(30px,3.4vw,44px)}
+/* Pembuka: foto teras memenuhi layar */
+.hero{position:relative;min-height:min(100svh,900px);display:flex;flex-direction:column;color:#fff;background:#161D18;isolation:isolate}
+.hero>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 58%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0b100ccc,#0b100c33 26%,#0b100c33 45%,#0b100ce0)}
+.hero :focus-visible{outline-color:#fff}
+header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0}
+.logo{font-weight:700;font-size:23px;letter-spacing:-.03em;text-decoration:none;padding:9px 0}
+nav{display:flex;gap:8px}nav a{text-decoration:none;padding:10px 12px}nav a:hover{text-decoration:underline}
+.open{margin-top:auto;padding-bottom:48px;display:grid;grid-template-columns:1fr auto;gap:28px 60px;align-items:end}
+h1{font-size:clamp(38px,5vw,68px);max-width:13em}
+.open p{max-width:27em;margin-top:16px;font-size:19px}
+.now{text-align:right;font-size:16px}.now b{display:block;font-size:19px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border:0;border-radius:4px;background:var(--leaf);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover:not(:disabled){background:#1F4429}.btn:active:not(:disabled){background:#152f1c}
+.hero .btn{background:#fff;color:var(--ink);margin-top:24px}.hero .btn:hover{background:#DFE6DF}
+/* Cerita */
+.story{display:grid;grid-template-columns:5fr 2fr 4fr;padding:120px 0}
+.story p{font-size:clamp(22px,2.2vw,29px);line-height:1.42;letter-spacing:-.012em}
+.story figure{grid-column:3}.story img{aspect-ratio:4/5;object-fit:cover}
+figcaption{font-size:15px;color:var(--soft);margin-top:10px}
 /* Menu */
-#menu{padding:92px 0}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px}
-h2{font-size:clamp(38px,5.4vw,68px)}
-.tabs{display:flex;gap:4px;flex-wrap:wrap}
-.tabs button{border:0;background:none;padding:10px 14px;font-weight:600;border-bottom:4px solid transparent}
-.tabs button:hover{border-color:var(--soft)}
-.tabs button[aria-pressed=true]{border-color:var(--hot)}
-.board{display:grid;grid-template-columns:1.55fr 1fr;gap:56px;align-items:start}
-.item{display:grid;grid-template-columns:1fr auto auto;gap:6px 22px;align-items:center;padding:17px 0;border-top:2px solid color-mix(in srgb,var(--ink) 26%,transparent)}
-.item b{font-size:22px;font-weight:700;display:block;line-height:1.25}
-.item span{color:var(--soft)}
-.item em{font-style:normal;font-weight:700;color:var(--hot);font-size:16px;display:block}
-.rp{font-variant-numeric:tabular-nums;font-weight:600}
-.qty{display:flex;align-items:center}
-.qty button{width:44px;height:44px;border:2px solid var(--ink);background:none;border-radius:50%;font-size:24px;line-height:1}
-.qty button:hover:not(:disabled){background:var(--ink);color:var(--wall)}
-.qty button:active:not(:disabled){transform:scale(.94)}
-.qty output{width:38px;text-align:center;font-weight:700}
-.slip{background:var(--card);color:var(--cardink);padding:28px 26px 40px;position:sticky;top:20px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),95% 100%,90% calc(100% - 12px),85% 100%,80% calc(100% - 12px),75% 100%,70% calc(100% - 12px),65% 100%,60% calc(100% - 12px),55% 100%,50% calc(100% - 12px),45% 100%,40% calc(100% - 12px),35% 100%,30% calc(100% - 12px),25% 100%,20% calc(100% - 12px),15% 100%,10% calc(100% - 12px),5% 100%,0 calc(100% - 12px))}
-.slip h3{font:400 28px/1.1 Capra,serif;margin-bottom:4px}
-.slip p{color:var(--cardsoft)}
-.slip ul{list-style:none;padding:0;margin:18px 0;border-top:2px dashed #8a8fa3}
-.slip li{display:flex;justify-content:space-between;gap:14px;padding:8px 0}
-.tot{display:flex;justify-content:space-between;font-weight:700;font-size:22px;border-top:2px dashed #8a8fa3;padding-top:14px}
-.go{width:100%;margin-top:20px;min-height:54px;border:0;background:#1F2A44;color:#FFF8E1;font-weight:700;border-radius:6px}
-.go:hover:not(:disabled){background:#33426b}.go:active:not(:disabled){background:#10182c}
-#msg{min-height:1.6em;margin-top:10px;font-size:16px}
-/* Tempat */
-#tempat{background:var(--floor);color:#FFF3D2;padding:92px 0;transition:background .5s}
-.plan{display:grid;grid-template-columns:1fr 1.25fr;gap:60px;align-items:center}
-.seats{display:grid;margin-top:26px}
-.seats button{text-align:left;background:none;border:0;border-top:2px solid #fff3d255;padding:18px 0;color:#FFF3D2}
-.seats button b{font-size:23px;display:block}
-.seats button:hover b{text-decoration:underline;text-underline-offset:5px}
-.seats button[aria-pressed=true] b{color:#F9B84A}
-.seats button[aria-pressed=true] b::after{content:" (dipilih)";font-weight:400}
-.plan svg{width:100%;height:auto;display:block}
-.sp{fill:none;stroke:#FFF3D2;stroke-width:3}
-.sp.on{fill:#F9B84A;stroke:#F9B84A}
-footer{background:#10182c;color:#FFF3D2;padding:56px 0 64px}
-footer .w{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
-footer .logo{font-size:44px;padding:0}
-footer a{text-underline-offset:4px;display:inline-block;padding:10px 0}
-@media (max-width:860px){
- .scene{margin-top:64px;width:170%;margin-left:-62%}
- .jam .w{grid-template-columns:1fr}
- .board,.plan,footer .w{grid-template-columns:1fr;gap:38px}
- .slip{position:static}
- #menu,#tempat{padding:64px 0}
+.menu{padding-bottom:120px}
+.mh{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;border-top:1px solid var(--ink);padding-top:18px;margin-bottom:34px}
+.mh p{color:var(--soft)}
+.g{display:grid;grid-template-columns:repeat(12,1fr);gap:48px 24px}
+.g+.mh{margin-top:96px}
+.c{grid-column:span 4}.c.a{grid-column:span 7}.c.b{grid-column:span 5}
+.c img{height:340px;object-fit:cover}.c.a img,.c.b img{height:520px}
+.c .t{display:grid;grid-template-columns:1fr auto;gap:2px 16px;margin-top:14px;align-items:start}
+.c h3{font-size:20px;letter-spacing:-.01em;line-height:1.3}
+.c .d{color:var(--soft);font-size:16px}
+.rp{font-variant-numeric:tabular-nums}
+.add{min-height:44px;min-width:104px;border:1px solid var(--ink);background:none;border-radius:4px;font-weight:600;font-size:16px;grid-column:2;grid-row:1/3}
+.add:hover{background:var(--ink);color:#fff}.add:active{background:#000}
+.add.in{background:var(--leaf);border-color:var(--leaf);color:#fff}
+/* Ruang: foto menempel, teks berjalan */
+.room{background:#EEF1ED;padding:110px 0}
+.rg{display:grid;grid-template-columns:4fr 7fr;gap:0 90px;margin-top:20px}
+.rg .txt section{min-height:68vh;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.rg h3{font-size:28px}.rg section p{color:#444D46;max-width:25em}.rg section img{display:none}
+.stick{position:sticky;top:calc(50vh - min(38vh,320px));height:min(76vh,640px)}
+.stick img{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.stick img.on{opacity:1}
+/* Datang */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding:110px 0}
+dl{display:grid;grid-template-columns:auto 1fr;gap:0 34px}
+dt,dd{padding:14px 0;border-top:1px solid var(--line)}dt{font-weight:600}
+footer{border-top:1px solid var(--line);padding:30px 0 120px;font-size:16px;color:var(--soft)}
+footer .w{display:flex;justify-content:space-between;gap:14px 40px;flex-wrap:wrap}
+/* Pesanan */
+.bar{position:fixed;inset:auto 0 0;background:var(--ink);color:#fff;transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s;z-index:5}
+.bar.show{transform:none;visibility:visible}
+.bar .w{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 0}
+.bar :focus-visible{outline-color:#fff}
+dialog{border:0;padding:0;margin:0 0 0 auto;width:min(460px,100%);height:100dvh;max-height:none;max-width:none;color:inherit}
+dialog::backdrop{background:#0b100c99}
+dialog form{padding:26px 28px 32px;display:flex;flex-direction:column;min-height:100%}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.dh h2{font-size:28px}
+.x{min-height:44px;border:0;background:none;text-decoration:underline;padding:0 4px}
+.li{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.q{display:flex;align-items:center;grid-column:1}
+.q button{width:44px;height:44px;border:1px solid var(--line);background:none;border-radius:4px;font-size:20px}.q button:hover{border-color:var(--ink)}
+.q output{width:42px;text-align:center}
+.sum{display:flex;justify-content:space-between;font-weight:600;font-size:20px;border-top:1px solid var(--ink);padding:16px 0 22px}
+fieldset{border:0;padding:0;margin:0 0 18px;display:flex;gap:22px}legend{font-weight:600;margin-bottom:4px;padding:0}
+fieldset label{display:flex;gap:9px;align-items:center;min-height:44px}input[type=radio]{width:20px;height:20px;accent-color:var(--leaf)}
+.fl{font-weight:600;margin-bottom:6px;display:block}
+.in{width:100%;min-height:50px;padding:10px 13px;border:1px solid #7C857E;border-radius:4px;background:#fff}
+.err{color:#A3200F;min-height:1.6em;font-size:16px}
+dialog .btn{width:100%;margin-top:auto}
+.hint{font-size:15px;color:var(--soft);margin-top:12px}
+@media (max-width:820px){
+ .open{grid-template-columns:1fr}.now{text-align:left}
+ .story{grid-template-columns:1fr;gap:44px;padding:76px 0}.story figure{grid-column:1;width:72%;margin-left:auto}
+ .g{gap:38px 16px}.c,.c.a,.c.b{grid-column:span 12}.c img,.c.a img,.c.b img{height:auto;aspect-ratio:5/4}
+ .menu{padding-bottom:80px}.room,.visit{padding:76px 0}
+ .rg{grid-template-columns:1fr}.stick{display:none}.rg .txt section{min-height:0;margin-bottom:46px}.rg section img{display:block;aspect-ratio:5/4;object-fit:cover;order:-1}
+ .visit{grid-template-columns:1fr;gap:26px}
 }
-@media (max-width:520px){
- header{flex-wrap:wrap;gap:0 20px}nav{margin-left:-12px}
- .item{grid-template-columns:1fr auto}.item>div:first-child{grid-column:1/-1}
-}
+@media (max-width:460px){header{flex-wrap:wrap;gap:0 20px;padding:12px 0}nav{margin-left:-12px}.w{width:calc(100% - 36px)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body data-fase="sore">
-<p class="note">Website konsep. Kafe Ngendon, menu, dan harganya fiktif.</p>
-<div class="hero">
- <div class="w">
-  <header>
-   <a class="logo" href="#atas" id="atas">Ngendon</a>
-   <nav aria-label="Utama"><a href="#jam">Jam</a><a href="#menu">Menu</a><a href="#tempat">Tempat</a></nav>
-  </header>
-  <div class="say">
-   <h1>Duduk dulu, pulangnya nanti</h1>
-   <p>Buka jam 07.00 sampai 22.00. Kopi, camilan, dan kursi yang boleh kamu tempati selama yang kamu mau.</p>
-  </div>
+<body>
+<div class="hero" id="atas">
+ <img src="https://images.unsplash.com/photo-1731909997813-f3061fe69686?auto=format&fit=crop&w=1800&q=75" srcset="https://images.unsplash.com/photo-1731909997813-f3061fe69686?auto=format&fit=crop&w=900&q=70 900w,https://images.unsplash.com/photo-1731909997813-f3061fe69686?auto=format&fit=crop&w=1800&q=75 1800w" sizes="100vw" width="1800" height="2700" fetchpriority="high" alt="Teras kedai kopi dari kayu dengan banyak tanaman dan bangku di depan bar">
+ <header class="w"><a class="logo" href="#atas">Ngendon</a><nav aria-label="Utama"><a href="#menu">Menu</a><a href="#ruang">Ruang</a><a href="#datang">Datang</a></nav></header>
+ <div class="open w">
+  <div><h1>Kedai kopi di halaman belakang rumah</h1><p>Kopi susu, makanan rumahan, dan teras yang teduh dari pagi sampai malam.</p><a class="btn" href="#menu">Lihat menu dan pesan</a></div>
+  <p class="now" id="now"></p>
  </div>
- <!-- Teras kafe: matahari bergerak mengikuti jam yang dipilih -->
- <svg class="scene" viewBox="0 0 1440 560" role="img" aria-label="Ilustrasi teras kafe dengan meja, dua cangkir, dan matahari yang bergerak sesuai jam">
-  <circle id="sun" cx="0" cy="0" r="74" fill="var(--sun)"/>
-  <path d="M0 470 Q240 400 520 450 T1440 420 V560 H0Z" fill="var(--ink)" opacity=".16"/>
-  <g>
-   <path d="M800 150 L1140 60 L1440 128 V560 H820Z" fill="var(--wall)"/>
-   <path d="M770 168 L1140 56 L1440 126 V168 L1140 100 L782 206Z" fill="var(--hot)"/>
-   <rect x="900" y="236" width="170" height="460" rx="85" fill="var(--floor)"/>
-   <rect x="918" y="256" width="134" height="460" rx="67" fill="#F9B84A"/>
-   <path d="M985 256V560M918 400H1052" stroke="var(--floor)" stroke-width="7"/>
-   <rect x="1140" y="236" width="220" height="150" fill="#F9B84A"/>
-   <path d="M1250 236V386M1140 311H1360" stroke="var(--floor)" stroke-width="7"/>
-   <rect x="1128" y="386" width="244" height="16" fill="var(--floor)"/>
-   <path d="M1170 386q-26-50 6-74q4 40 14 74M1210 386q0-56 30-70q2 44-14 70M1300 386q-20-40 0-66q20 30 14 66" fill="#2F6B4F"/>
-  </g>
-  <g>
-   <rect x="430" y="424" width="330" height="18" rx="9" fill="var(--floor)"/>
-   <path d="M480 442L452 560M710 442L738 560" stroke="var(--floor)" stroke-width="13"/>
-   <path d="M505 366h74v28a30 30 0 0 1-30 30h-14a30 30 0 0 1-30-30z" fill="#FFF8E1"/><path d="M579 376h12a15 15 0 0 1 0 30h-14" fill="none" stroke="#FFF8E1" stroke-width="8"/>
-   <path d="M640 330h54l-7 94h-40z" fill="#FFF8E1" opacity=".55"/><path d="M643 356h48l-5 68h-38z" fill="#6B2F1B"/><path d="M676 340l16-52" stroke="#B5341C" stroke-width="7"/>
-   <path d="M790 390h96M806 392v168M874 392v168M790 390v-116M790 300h0" stroke="var(--ink)" stroke-width="12" fill="none" stroke-linecap="round"/>
-   <path d="M394 390h-96M378 392v168M310 392v168M394 390v-116" stroke="var(--ink)" stroke-width="12" fill="none" stroke-linecap="round"/>
-  </g>
- </svg>
 </div>
 <main>
-<section class="jam" id="jam" aria-label="Pilih jam datang">
- <div class="w">
-  <output id="clock" for="hour">16.00</output>
-  <div><label for="hour">Geser ke jam kamu mau datang</label><input id="hour" type="range" min="7" max="21" step="1" value="16"></div>
-  <p id="tip" aria-live="polite"></p>
- </div>
+<section class="story w">
+ <p>Ngendon dalam bahasa Jawa artinya menetap lama di satu tempat. Jadi tidak ada batas waktu duduk di sini. Colokan ada di dekat bar, dan air putih boleh diisi ulang.</p>
+ <figure><img loading="lazy" src="https://images.unsplash.com/photo-1583124252465-d281e51012bf?auto=format&fit=crop&w=800&h=1000&q=75" width="800" height="1000" alt="Dua orang duduk mengobrol di bar kedai dekat jendela"><figcaption>Meja bar, tempat paling cepat dapat kopi.</figcaption></figure>
 </section>
-<section id="menu"><div class="w">
- <div class="top"><h2>Menu</h2><div class="tabs" role="group" aria-label="Kategori menu"></div></div>
- <div class="board">
-  <div id="list"></div>
-  <aside class="slip" aria-label="Pesanan"><h3>Pesananmu</h3><p id="when"></p><ul id="cart"></ul><div class="tot"><span>Total</span><span id="total">Rp0</span></div>
-   <button class="go" id="copy" disabled>Salin pesanan</button><p id="msg" role="status"></p></aside>
- </div>
-</div></section>
-<section id="tempat"><div class="w plan">
- <div><h2>Pilih kursi favorit</h2><div class="seats"></div></div>
- <svg viewBox="0 0 640 460" role="img" aria-label="Denah kafe: teras di kiri, meja panjang di tengah, pojok sofa di kanan atas, bar di kanan bawah">
-  <rect x="180" y="20" width="440" height="420" fill="none" stroke="#FFF3D2" stroke-width="5"/>
-  <path d="M180 190v80" stroke="var(--floor)" stroke-width="8"/>
-  <g class="sp" data-s="0"><circle cx="86" cy="96" r="38"/><circle cx="86" cy="230" r="38"/><circle cx="86" cy="364" r="38"/></g>
-  <g class="sp" data-s="1"><rect x="262" y="110" width="74" height="250" rx="8"/><circle cx="238" cy="150" r="13"/><circle cx="238" cy="210" r="13"/><circle cx="238" cy="270" r="13"/><circle cx="238" cy="330" r="13"/><circle cx="360" cy="150" r="13"/><circle cx="360" cy="210" r="13"/><circle cx="360" cy="270" r="13"/><circle cx="360" cy="330" r="13"/></g>
-  <g class="sp" data-s="2"><path d="M430 50h160v130h-50v-80h-110z"/><circle cx="478" cy="150" r="26"/></g>
-  <path d="M430 330h160v80h-160z" fill="#FFF3D2"/><text x="510" y="380" text-anchor="middle" font-family="Famil" font-weight="700" font-size="26" fill="#1F2A44">Bar</text>
- </svg>
-</div></section>
+<section class="menu w" id="menu"></section>
+<section class="room" id="ruang"><div class="w"><h2>Tiga tempat duduk</h2><div class="rg"><div class="txt"></div><div class="stick" aria-hidden="true"></div></div></div></section>
+<section class="visit w" id="datang"><h2>Datang ke sini</h2>
+ <dl><dt>Senin sampai Jumat</dt><dd>08.00 sampai 22.00</dd><dt>Sabtu dan Minggu</dt><dd>07.00 sampai 23.00</dd><dt>Alamat</dt><dd>Alamat contoh, Tangerang Selatan</dd><dt>Bayar</dt><dd>Tunai, QRIS, dan kartu debit</dd><dt>Parkir</dt><dd>Motor di halaman depan, mobil di seberang jalan</dd></dl></section>
 </main>
-<footer><div class="w">
- <div><p class="logo">Ngendon</p><p style="margin-top:14px">Kafe fiktif untuk contoh portofolio.</p></div>
- <div><b>Buka</b><p>Setiap hari, 07.00 sampai 22.00</p><p>Pesanan terakhir 21.30</p></div>
- <div><b>Desain dan pembuatan</b><p>Bara Widiandika</p><a href="https://bara-portfolio-amber.vercel.app/">Lihat portofolio</a></div>
-</div></footer>
+<footer><div class="w"><p>Website konsep. Kedai, menu, dan harganya fiktif. Foto dari Unsplash.</p><p>Desain dan pembuatan: <a href="https://bara-portfolio-amber.vercel.app/">Bara Widiandika</a></p></div></footer>
+<div class="bar" id="bar"><div class="w"><span id="bt" role="status"></span><button class="btn" id="openc">Cek pesanan</button></div></div>
+<dialog id="dlg" aria-labelledby="dt"><form novalidate>
+ <div class="dh"><h2 id="dt">Pesananmu</h2><button type="button" class="x">Tutup</button></div>
+ <div id="lines"></div><div class="sum"><span>Total</span><span class="rp" id="tot"></span></div>
+ <fieldset><legend>Cara ambil</legend><label><input type="radio" name="how" value="Diminum di tempat" checked>Di tempat</label><label><input type="radio" name="how" value="Dibawa pulang">Bawa pulang</label></fieldset>
+ <label class="fl" for="nm">Atas nama</label><input class="in" id="nm" autocomplete="given-name" aria-describedby="er"><p class="err" id="er"></p>
+ <button class="btn">Kirim lewat WhatsApp</button><p class="hint">Ini website konsep. WhatsApp akan terbuka dengan pesanan yang sudah tertulis, dan kamu pilih sendiri penerimanya.</p>
+</form></dialog>
 <script>
-const $=q=>document.querySelector(q),rp=n=>'Rp'+n.toLocaleString('id-ID');
-const FASE={pagi:['Udara masih adem dan teras paling enak jam segini.',['tubruk','roti']],siang:['Di luar panas. Ambil meja dalam, dekat kipas.',['sereh','nasi']],sore:['Matahari sudah turun ke teras. Ini jam paling ramai.',['aren','pisang']],malam:['Lampu teras menyala. Kopinya bisa dibuat tanpa kafein.',['wedang','pisang']]};
-const MENU=[['tubruk','Kopi','Tubruk Gayo','Diseduh di gelas, tanpa gula',18000],['aren','Kopi','Es kopi aren','Espresso, susu, gula aren',24000],['filter','Kopi','Seduh saring','Biji ganti tiap minggu',28000],['sereh','Bukan kopi','Es sereh jeruk','Segar, tidak terlalu manis',20000],['wedang','Bukan kopi','Wedang jahe susu','Hangat, tanpa kafein',19000],['cokelat','Bukan kopi','Cokelat panas','Cokelat hitam, susu segar',26000],['roti','Camilan','Roti bakar srikaya','Dua lapis, srikaya buatan dapur',22000],['pisang','Camilan','Pisang goreng wijen','Isi lima, digoreng saat dipesan',21000],['nasi','Camilan','Nasi telur sambal matah','Porsi kenyang',32000]];
-const SEAT=[['Teras','Boleh bawa hewan peliharaan. Teduh setelah jam empat.'],['Meja panjang','Colokan di tiap kursi, cocok untuk kerja.'],['Pojok sofa','Muat empat orang, paling tenang.']];
-let cat='Kopi',cart={},fase;
-const hour=$('#hour');
-function setHour(){const h=+hour.value,t=(h-7)/14;fase=h<11?'pagi':h<15?'siang':h<18?'sore':'malam';
- document.body.dataset.fase=fase;const J=h+'.00';$('#clock').textContent=J.padStart(5,'0');hour.setAttribute('aria-valuetext','Jam '+J);
- // lengkung matahari dari kiri ke kanan; malam menjadi bulan
- const m=fase=='malam',kecil=innerWidth<=860,x=m?1240:(kecil?620:880)+t*(kecil?640:460),y=(kecil?-10:0)+(m?-30:90-Math.sin(Math.min(1,(h-6)/12)*Math.PI)*(kecil?90:100));
- $('#sun').style.transform=`translate(${x}px,${y}px) scale(${m?.62:1})`;
- const [s,p]=FASE[fase];$('#tip').textContent=s+' Coba '+p.map(i=>MENU.find(a=>a[0]==i)[2].toLowerCase()).join(' dan ')+'.';
- $('#when').textContent='Diambil sekitar jam '+J;list()}
-function list(){$('#list').innerHTML=MENU.filter(a=>a[1]==cat).map(([i,,n,d,r])=>`<div class="item"><div>${FASE[fase][1].includes(i)?'<em>Pas untuk jam ini</em>':''}<b>${n}</b><span>${d}</span></div><span class="rp">${rp(r)}</span><div class="qty"><button data-i="${i}" data-d="-1" aria-label="Kurangi ${n}" ${cart[i]?'':'disabled'}>−</button><output>${cart[i]||0}</output><button data-i="${i}" data-d="1" aria-label="Tambah ${n}">+</button></div></div>`).join('')}
-function slip(){const e=Object.entries(cart);$('#cart').innerHTML=e.length?e.map(([i,q])=>{const a=MENU.find(a=>a[0]==i);return`<li><span>${q} × ${a[2]}</span><span class="rp">${rp(a[4]*q)}</span></li>`}).join(''):'<li>Belum ada pesanan. Tekan tanda + di menu untuk menambah.</li>';
- $('#total').textContent=rp(e.reduce((s,[i,q])=>s+MENU.find(a=>a[0]==i)[4]*q,0));$('#copy').disabled=!e.length;$('#msg').textContent=''}
-$('.tabs').innerHTML=['Kopi','Bukan kopi','Camilan'].map(c=>`<button aria-pressed="${c==cat}">${c}</button>`).join('');
-$('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;for(const x of $('.tabs').children)x.setAttribute('aria-pressed',x==b);list()};
-$('#list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{i,d}=b.dataset;cart[i]=(cart[i]||0)+ +d;if(cart[i]<1)delete cart[i];list();slip();const same=$(`#list [data-i="${i}"][data-d="${d}"]`);(same.disabled?same.parentNode.lastElementChild:same).focus()};
-$('#copy').onclick=async()=>{const t='Halo Ngendon, saya mau pesan:\n'+Object.entries(cart).map(([i,q])=>q+' '+MENU.find(a=>a[0]==i)[2]).join('\n')+'\nTotal '+$('#total').textContent+', '+$('#when').textContent.toLowerCase();
- try{await navigator.clipboard.writeText(t);$('#msg').textContent='Pesanan tersalin. Di website asli, ini langsung terkirim ke WhatsApp kafe.'}catch{$('#msg').textContent='Browser menolak menyalin. Izinkan akses clipboard, lalu coba lagi.'}};
-$('.seats').innerHTML=SEAT.map(([n,d],i)=>`<button aria-pressed="false" data-s="${i}"><b>${n}</b>${d}</button>`).join('');
-function seat(i){document.querySelectorAll('.seats button').forEach((b,j)=>b.setAttribute('aria-pressed',i==j));document.querySelectorAll('.sp').forEach((g,j)=>g.classList.toggle('on',i==j))}
-$('.seats').onclick=e=>{const b=e.target.closest('button');b&&seat(+b.dataset.s)};
-hour.oninput=setHour;addEventListener("resize",setHour);setHour();slip();seat(0);
+const $=q=>document.querySelector(q),rp=n=>'Rp'+n.toLocaleString('id-ID'),U=(id,w,h)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=75`;
+const M=[
+['Minum','Semua bisa minta kurang manis',[
+ ['aren','a','1461023058943-07fcbe16d735','Es kopi susu aren','Espresso dua shot, susu segar, gula aren cair',24000,'Es kopi susu dalam gelas tinggi'],
+ ['susu','b','1517701550927-30cf4ba1dba5','Es kopi susu','Yang paling sering dipesan',22000,'Es kopi susu dalam gelas dilihat dari dekat']]],
+['Makan','Dimasak saat dipesan, sekitar 15 menit',[
+ ['nasi','b','1638569099509-2f46eb4bb94e','Nasi campur','Nasi, sate, mi, urap, dan kerupuk',38000,'Nasi campur di atas daun pisang'],
+ ['mi','a','1655115288188-c0863d4af97f','Mi goreng telur','Telur mata sapi, acar, dan kerupuk',29000,'Mi goreng dengan telur mata sapi dan kerupuk'],
+ ['bola','','1695712576568-be85f78a4881','Bola pisang goreng','Isi lima, ditabur gula halus',21000,'Bola pisang goreng di atas daun pisang'],
+ ['pangsit','','1766566959672-257837bc6c76','Pangsit goreng','Dengan saus asam manis',25000,'Pangsit goreng dengan saus merah'],
+ ['jajan','','1738225734433-9fb17ed770a4','Jajan pasar','Pilih lima, datang tiap pagi',20000,'Aneka jajan pasar di atas daun pisang']]]];
+const R=[['Halaman','Meja besi di antara tanaman. Teduh setelah jam tiga, dan boleh merokok.','1667870703611-f966997e8c52','Meja dan kursi besi di halaman yang dikelilingi tanaman'],['Ruang kaca','Ruang ber-AC dengan pemandangan dinding hijau. Paling tenang untuk kerja.','1676260808397-67ead2bbe666','Ruang dengan jendela kaca besar menghadap dinding tanaman'],['Meja panjang','Untuk datang ramai-ramai. Bisa dipesan dulu kalau lebih dari enam orang.','1555396273-367ea4eb4db5','Ruang kafe luas dengan meja kayu dan langit-langit tinggi']];
+const all=M.flatMap(m=>m[2]),cart={},by=i=>all.find(a=>a[0]==i);
+$('#menu').innerHTML=M.map(([t,s,l])=>`<div class="mh"><h2>${t}</h2><p>${s}</p></div><div class="g">${l.map(([i,k,p,n,d,r,alt])=>`<article class="c ${k}"><img loading="lazy" src="${U(p,k=='a'?1000:700,k=='a'?740:k=='b'?720:480)}" width="${k=='a'?1000:700}" height="${k=='a'?740:k=='b'?720:480}" alt="${alt}"><div class="t"><div><h3>${n}</h3><p class="d">${d}</p><p class="rp">${rp(r)}</p></div><button class="add" data-i="${i}" aria-label="Tambah ${n}">Tambah</button></div></article>`).join('')}</div>`).join('');
+$('.txt').innerHTML=R.map(([n,d,p,a],i)=>`<section data-r="${i}"><img loading="lazy" src="${U(p,800,640)}" width="800" height="640" alt="${a}"><h3>${n}</h3><p>${d}</p></section>`).join('');
+$('.stick').innerHTML=R.map((r,i)=>`<img loading="lazy" class="${i?'':'on'}" src="${U(r[2],1100,960)}" width="1100" height="960" alt="">`).join('');
+// Foto ruang berganti mengikuti teks yang sedang dibaca
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.stick img').forEach((m,i)=>m.classList.toggle('on',i==e.target.dataset.r))}),{rootMargin:'-49% 0px -49% 0px'});document.querySelectorAll('.txt section').forEach(s=>io.observe(s));
+// Status buka memakai jam WIB
+(()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',weekday:'short',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value])),we=d=>d=='Sat'||d=='Sun',D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],nx=D[(D.indexOf(p.weekday)+1)%7],o=we(p.weekday)?7:8,c=we(p.weekday)?23:22,h=+p.hour,f=n=>String(n).padStart(2,'0')+'.00';
+$('#now').innerHTML=h>=o&&h<c?`<b>Buka sekarang</b>sampai jam ${f(c)}`:`<b>Sedang tutup</b>buka ${h<o?'hari ini':'besok'} jam ${f(h<o?o:we(nx)?7:8)}`})();
+const cnt=()=>Object.values(cart).reduce((a,b)=>a+b,0),sum=()=>Object.entries(cart).reduce((s,[i,q])=>s+by(i)[5]*q,0);
+function draw(){const n=cnt();$('#bar').classList.toggle('show',n>0);$('#bt').textContent=n?`${n} pesanan, ${rp(sum())}`:'';
+ document.querySelectorAll('.add').forEach(b=>{const q=cart[b.dataset.i];b.classList.toggle('in',!!q);b.textContent=q?`Tambah (${q})`:'Tambah'});
+ $('#lines').innerHTML=n?Object.entries(cart).map(([i,q])=>`<div class="li"><b>${by(i)[3]}</b><span class="rp">${rp(by(i)[5]*q)}</span><div class="q"><button type="button" data-i="${i}" data-d="-1" aria-label="Kurangi ${by(i)[3]}">−</button><output>${q}</output><button type="button" data-i="${i}" data-d="1" aria-label="Tambah ${by(i)[3]}">+</button></div></div>`).join(''):'<p style="padding:14px 0">Belum ada pesanan. Tutup panel ini, lalu tekan Tambah di menu.</p>';
+ $('#tot').textContent=rp(sum());$('dialog .btn').disabled=!n}
+$('#menu').onclick=e=>{const b=e.target.closest('.add');if(b){cart[b.dataset.i]=(cart[b.dataset.i]||0)+1;draw()}};
+$('#lines').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{i,d}=b.dataset;cart[i]+= +d;if(cart[i]<1)delete cart[i];draw();($(`#lines [data-i="${i}"][data-d="${d}"]`)||$('.x')).focus()};
+$('#openc').onclick=()=>$('#dlg').showModal();$('.x').onclick=()=>$('#dlg').close();$('#dlg').onclick=e=>{if(e.target==$('#dlg'))$('#dlg').close()};
+$('dialog form').onsubmit=e=>{e.preventDefault();const n=$('#nm').value.trim();$('#nm').setAttribute('aria-invalid',!n);$('#er').textContent=n?'':'Tulis nama untuk pesanan ini.';if(!n)return $('#nm').focus();
+ const t=`Halo Ngendon, saya ${n} mau pesan:\n${Object.entries(cart).map(([i,q])=>q+'x '+by(i)[3]).join('\n')}\nTotal ${rp(sum())}\n${e.target.how.value}`;open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')};
+draw();
 </script>
 </body>
 </html>
