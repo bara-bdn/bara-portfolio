@@ -31,14 +31,14 @@ h1{font-size:21.4vw;line-height:.8;text-align:center;padding-top:clamp(92px,13vh
 .plate{position:absolute;left:50%;top:clamp(200px,31vh,310px);width:min(66vh,47vw);aspect-ratio:1;translate:-50% 0}
 .disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 40px 70px -18px #0008;rotate:var(--r,0deg)}
 .disc img{position:absolute;max-width:none;background:none}
-.disc.in{animation:masuk .75s cubic-bezier(.2,.9,.25,1)}
+.disc.datang{animation:masuk .75s cubic-bezier(.2,.9,.25,1)}
 @keyframes masuk{from{transform:translateY(70%) rotate(-150deg) scale(.6);opacity:0}}
 .side{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:24px;position:relative;z-index:2}
 .side h2{font-size:clamp(34px,3.7vw,56px);max-width:7.5em}.side p{margin-top:12px;max-width:19em;font-size:18px}
 .buy{justify-self:end;text-align:right}.buy .rp{font-size:clamp(34px,3.7vw,56px);font-stretch:118%;font-weight:750;letter-spacing:-.045em;line-height:1}
 .pill{min-height:56px;padding:0 28px;border:0;border-radius:16px;background:var(--ink);color:#fff;font-weight:650;font-size:18px;margin-top:16px}
 .pill:hover:not(:disabled){background:#4a2a1e}.pill:active:not(:disabled){background:#000}
-.th{display:flex;gap:10px;margin-bottom:26px}
+.th{display:flex;gap:10px;margin-top:24px}
 .th button{width:60px;height:60px;padding:0;border-radius:50%;border:0;position:relative;overflow:hidden;box-shadow:0 0 0 0 var(--fg);transition:box-shadow .2s}
 .th button img{position:absolute;max-width:none}.th button:hover{box-shadow:0 0 0 3px color-mix(in srgb,var(--fg) 55%,transparent)}.th button[aria-pressed=true]{box-shadow:0 0 0 4px var(--fg)}
 /* Menu geser */
@@ -53,7 +53,7 @@ h1{font-size:21.4vw;line-height:.8;text-align:center;padding-top:clamp(92px,13vh
 .lab{position:absolute;inset:auto 12px 12px;background:#fff;border-radius:22px;padding:16px 12px 12px 18px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
 .lab h3{font-size:21px;letter-spacing:-.025em;line-height:1.1;font-stretch:108%}
 .add{grid-row:1/3;grid-column:2;width:52px;height:52px;border-radius:15px;border:0;background:var(--red);color:#fff;font-size:26px;font-weight:600;line-height:1}
-.add:hover{background:#A81E0B}.add:active{background:#7d1405}.add.in{font-size:19px;background:var(--ink)}
+.add:hover{background:#A81E0B}.add:active{background:#7d1405}.add.ada{font-size:19px;background:var(--ink)}
 /* Ruang: kartu bertumpuk saat di-scroll */
 .room{padding-block:20px 120px}.room>h2{margin-bottom:38px}
 .stack{display:grid;gap:26px}
@@ -87,7 +87,7 @@ fieldset input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin
 @media (max-width:820px){
  h1{font-size:20.6vw;padding-top:104px}
  .plate{position:relative;left:auto;top:auto;translate:none;width:86vw;margin:-7vw auto 26px}
- .side{grid-template-columns:1fr;gap:14px}.th{margin-bottom:18px}.buy{justify-self:stretch;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:14px}.buy .pill{margin:0;padding:0 18px;font-size:17px;white-space:nowrap}.buy .rp{font-size:30px}
+ .side{grid-template-columns:1fr;gap:14px}.pick{display:flex;flex-direction:column-reverse;gap:18px}.th{margin:0}.buy{justify-self:stretch;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:14px}.buy .pill{margin:0;padding:0 18px;font-size:17px;white-space:nowrap}.buy .rp{font-size:30px}
  .menu{padding-block:76px 60px}.card,.card.wide{flex-basis:78vw;height:440px}
  .r{height:66svh;border-radius:28px}.r div{display:block}.r p{margin-top:12px;font-size:17px}
  .facts{grid-template-columns:1fr 1fr;margin:48px 0}.visit{border-radius:30px 30px 0 0;padding-top:64px}
@@ -103,8 +103,8 @@ fieldset input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin
  <h1>ngendon</h1>
  <div class="plate"><div class="disc" id="disc"></div></div>
  <div class="side p">
-  <div><div class="th" role="group" aria-label="Pilih hidangan"></div><div aria-live="polite"><h2 id="hn"></h2><p id="hd"></p></div></div>
-  <div class="buy"><div class="rp" id="hp"></div><button class="pill" id="ha">Tambah ke pesanan</button></div>
+  <div class="pick"><div aria-live="polite"><h2 id="hn"></h2><p id="hd"></p></div><div class="th" role="group" aria-label="Pilih hidangan"></div></div>
+  <div class="buy"><div class="rp" id="hp"></div><button class="pill" id="ha">Pesan ini</button></div>
  </div>
 </section>
 <section class="menu" id="menu"><div class="mh p"><h2>Pesan apa?</h2><div class="ar"><button id="pv" aria-label="Menu sebelumnya">←</button><button id="nx" aria-label="Menu berikutnya">→</button></div></div><div class="rail p" id="rail" tabindex="0" role="group" aria-label="Daftar menu, bisa digeser"></div></section>
@@ -137,7 +137,7 @@ const cart={},by=i=>all.find(a=>a[0]==i),cut=([i,x,y,r,a],w)=>`<img src="${U(by(
 let cur;
 $('.th').innerHTML=DISH.map(d=>`<button aria-pressed="false" aria-label="${by(d[0])[2]}">${cut(d,300)}</button>`).join('');
 function dish(n,anim){cur=n;const d=DISH[n],a=by(d[0]),h=$('.hero').style;h.setProperty('--bg',d[5]);h.setProperty('--fg',d[6]);$('#disc').innerHTML=cut(d,1500);
- if(anim){$('#disc').classList.remove('in');void $('#disc').offsetWidth;$('#disc').classList.add('in')}
+ if(anim){$('#disc').classList.remove('datang');void $('#disc').offsetWidth;$('#disc').classList.add('datang')}
  $('#hn').textContent=a[2];$('#hd').textContent=a[3];$('#hp').textContent=rp(a[4]);[...$('.th').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==n))}
 $('.th').onclick=e=>{const b=e.target.closest('button');b&&dish([...$('.th').children].indexOf(b),1)};
 // Piring ikut berputar pelan saat halaman di-scroll
@@ -150,7 +150,7 @@ $('.stack').innerHTML=R.map(([n,d,p,a],i)=>`<article class="r" style="--i:${i}">
 $('#now').textContent=h>=o&&h<c?`Buka sampai jam ${c}`:`Buka lagi ${h<o?'hari ini':'besok'} jam ${h<o?o:we(nx)?7:8}`})();
 const cnt=()=>Object.values(cart).reduce((a,b)=>a+b,0),sum=()=>Object.entries(cart).reduce((s,[i,q])=>s+by(i)[4]*q,0);
 function draw(){const n=cnt();$('#openc').textContent=`Pesanan (${n})`;
- document.querySelectorAll('.add').forEach(b=>{const q=cart[b.dataset.i],m=by(b.dataset.i)[2];b.classList.toggle('in',!!q);b.textContent=q||'+';b.setAttribute('aria-label',`Tambah ${m}${q?`, sudah ${q}`:''}`)});
+ document.querySelectorAll('.add').forEach(b=>{const q=cart[b.dataset.i],m=by(b.dataset.i)[2];b.classList.toggle('ada',!!q);b.textContent=q||'+';b.setAttribute('aria-label',`Tambah ${m}${q?`, sudah ${q}`:''}`)});
  $('#lines').innerHTML=n?Object.entries(cart).map(([i,q])=>`<div class="li"><b>${by(i)[2]}</b><span>${rp(by(i)[4]*q)}</span><div class="q"><button type="button" data-i="${i}" data-d="-1" aria-label="Kurangi ${by(i)[2]}">−</button><output>${q}</output><button type="button" data-i="${i}" data-d="1" aria-label="Tambah ${by(i)[2]}">+</button></div></div>`).join(''):'<p style="padding:6px 4px 14px">Belum ada pesanan. Tutup panel ini, lalu tekan + di menu.</p>';
  $('#tot').textContent=rp(sum());$('dialog .pill').disabled=!n}
 const put=i=>{cart[i]=(cart[i]||0)+1;draw()};
